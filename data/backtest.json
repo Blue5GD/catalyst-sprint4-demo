@@ -1,0 +1,87 @@
+{
+  "generated_at": "2026-11-30T23:51:49Z",
+  "methodology": "Rolling historical backtest across 6 Spring cutoffs (201901\u2013202401). At each cutoff, every course is classified using only offerings on or before that season (zero future leakage), then checked for whether it returned within the next 1 or 2 academic years. The Spring 2027 check classifies courses using only data through Fall 2026 (202603) and compares against the real Spring 2027 (202701) catalog.",
+  "rolling": {
+    "horizon_years": 2,
+    "cutoffs": [
+      "201901",
+      "202001",
+      "202101",
+      "202201",
+      "202301",
+      "202401"
+    ],
+    "tiers": {
+      "Low risk": {
+        "total": 8399,
+        "returned_next_2y": 7345,
+        "return_rate": 0.8745,
+        "returned_next_1y": 6823,
+        "return_rate_1y": 0.8124,
+        "summary": "87% of Low risk courses returned within 2 academic years in historical backtests (n=8,399)."
+      },
+      "New Class": {
+        "total": 4968,
+        "returned_next_2y": 1964,
+        "return_rate": 0.3953,
+        "returned_next_1y": 1447,
+        "return_rate_1y": 0.2913,
+        "summary": "40% of New Class courses returned within 2 academic years in historical backtests (n=4,968)."
+      },
+      "Potential Risk": {
+        "total": 7587,
+        "returned_next_2y": 3131,
+        "return_rate": 0.4127,
+        "returned_next_1y": 2040,
+        "return_rate_1y": 0.2689,
+        "summary": "41% of Potential Risk courses returned within 2 academic years in historical backtests (n=7,587)."
+      },
+      "Appears stopped": {
+        "total": 22121,
+        "returned_next_2y": 864,
+        "return_rate": 0.0391,
+        "returned_next_1y": 524,
+        "return_rate_1y": 0.0237,
+        "summary": "Only 4% of 'Appears stopped' courses returned within 2 academic years (n=22,121)."
+      }
+    }
+  },
+  "spring_2027_check": {
+    "cutoff_season": "202603",
+    "target_season": "202701",
+    "tiers": {
+      "Low risk": {
+        "total": 1372,
+        "appeared_s27": 698,
+        "rate": 0.5087,
+        "spring_matching_total": 782,
+        "spring_matching_appeared": 593,
+        "spring_matching_rate": 0.7583
+      },
+      "New Class": {
+        "total": 633,
+        "appeared_s27": 96,
+        "rate": 0.1517,
+        "spring_matching_total": 244,
+        "spring_matching_appeared": 70,
+        "spring_matching_rate": 0.2869
+      },
+      "Potential Risk": {
+        "total": 1484,
+        "appeared_s27": 273,
+        "rate": 0.184,
+        "spring_matching_total": 900,
+        "spring_matching_appeared": 195,
+        "spring_matching_rate": 0.2167
+      },
+      "Appears stopped": {
+        "total": 5787,
+        "appeared_s27": 88,
+        "rate": 0.0152,
+        "spring_matching_total": 3471,
+        "spring_matching_appeared": 67,
+        "spring_matching_rate": 0.0193
+      }
+    }
+  }
+}
