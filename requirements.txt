@@ -1,0 +1,4 @@
+# Only needed to rebuild data/courses.json and similar-course embeddings.
+# The static demo itself runs with no Python packages.
+numpy>=1.26
+sentence-transformers>=3.0
