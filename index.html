@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yale Course Offering Patterns &amp; Risk — Y/CS Catalyst Sprint 4 Demo</title>
+  <meta
+    name="description"
+    content="Explore historical Yale College course offering patterns, frequency, and availability risk across 53 seasons (Fall 2009 – Spring 2027)."
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-title-row">
+        <h1 class="site-title">Yale Course Offering Patterns &amp; Risk</h1>
+        <span class="demo-badge">Y/CS Catalyst Sprint 4 Demo</span>
+      </div>
+      <p class="site-subtitle" id="site-subtitle">
+        Analyzes Yale College (<code>YC</code>) offering history across 53 seasons (Fall 2009 – Spring 2027).
+        <span class="prelim-pill">Spring 2027 is preliminary</span>
+      </p>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Search & Controls -->
+    <section class="controls-card" aria-label="Search and filter courses">
+      <div class="search-row">
+        <div class="search-input-wrap">
+          <svg class="search-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path
+              d="M9 15.5a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13Zm8 1.5-3.6-3.6"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="Search by course code (e.g. CPSC 3660 or CPSC 366), title, or subject…"
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="Search Yale College courses by code, title, or subject"
+          />
+        </div>
+
+        <div class="segmented-control" role="group" aria-label="Course catalog scope">
+          <button
+            type="button"
+            id="scope-all"
+            class="segment-btn is-active"
+            aria-pressed="true"
+            data-scope="all"
+          >
+            All YC courses <span class="segment-sub">(past &amp; present)</span>
+            <span class="segment-count" id="count-all"></span>
+          </button>
+          <button
+            type="button"
+            id="scope-s27"
+            class="segment-btn"
+            aria-pressed="false"
+            data-scope="s27"
+          >
+            Spring 2027 only
+            <span class="segment-count" id="count-s27"></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="filters-row">
+        <div class="filter-group">
+          <label for="filter-risk" class="filter-label">Risk tier</label>
+          <select id="filter-risk" class="filter-select">
+            <option value="">All risk tiers</option>
+            <option value="Low risk">Low risk</option>
+            <option value="New Class">New Class</option>
+            <option value="Potential Risk">Potential Risk</option>
+            <option value="Appears stopped">Appears stopped</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="filter-term" class="filter-label">Term pattern</label>
+          <select id="filter-term" class="filter-select">
+            <option value="">All term patterns</option>
+            <option value="Fall only">Fall only</option>
+            <option value="Spring only">Spring only</option>
+            <option value="Both">Both</option>
+            <option value="Fall-heavy">Fall-heavy</option>
+            <option value="Spring-heavy">Spring-heavy</option>
+            <option value="Summer-mainly">Summer-mainly</option>
+            <option value="Switched pattern">Switched pattern</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="filter-subject" class="filter-label">Department / Subject</label>
+          <select id="filter-subject" class="filter-select">
+            <option value="">All subjects</option>
+          </select>
+        </div>
+
+        <div class="filter-actions">
+          <button type="button" id="clear-filters-btn" class="btn-secondary" hidden>
+            Clear filters
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Loading / Error Status -->
+    <section id="status-banner" class="status-banner" aria-live="polite">
+      <div class="spinner" aria-hidden="true"></div>
+      <span>Loading Yale College course catalog snapshot…</span>
+    </section>
+
+    <!-- Initial Empty State (shown on load with no default course selected) -->
+    <section id="empty-state" class="empty-state" hidden>
+      <div class="empty-hero">
+        <h2>Explore Yale College Course Offering Patterns</h2>
+        <p>
+          Search any Yale College course by code (including historical 3-digit codes) or title,
+          or use the filters above to browse.
+        </p>
+      </div>
+
+      <div class="tier-guide">
+        <h3 class="section-heading">How Risk Tiers Work</h3>
+        <div class="tier-grid">
+          <div class="tier-card tier-card--low">
+            <span class="risk-badge risk-badge--low">Low risk</span>
+            <p>Reliable, recurring course with a strong history of being offered every year or most years.</p>
+          </div>
+          <div class="tier-card tier-card--new-class">
+            <span class="risk-badge risk-badge--new-class">New Class</span>
+            <p>Recently introduced course (first seen in the last 1–2 academic years) — too new to have an established offering pattern yet.</p>
+          </div>
+          <div class="tier-card tier-card--potential-risk">
+            <span class="risk-badge risk-badge--potential-risk">Potential Risk</span>
+            <p>Irregular, rare, or returning after a big gap — don't count on it being offered again soon.</p>
+          </div>
+          <div class="tier-card tier-card--stopped">
+            <span class="risk-badge risk-badge--stopped">Appears stopped</span>
+            <p>Not listed for Spring 2027 and has not been offered in 3+ academic years.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="backtest-panel">
+        <button
+          type="button"
+          id="backtest-toggle-btn"
+          class="backtest-toggle"
+          aria-expanded="false"
+          aria-controls="backtest-content"
+        >
+          <span>View historical backtest accuracy summary</span>
+          <svg class="chevron-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path
+              d="m6 8 4 4 4-4"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+        <div id="backtest-content" class="backtest-content" hidden></div>
+      </div>
+    </section>
+
+    <!-- Selected Course Detail View -->
+    <section id="detail-section" class="detail-section" hidden aria-live="polite">
+      <div class="detail-nav">
+        <button type="button" id="back-to-results-btn" class="btn-back">
+          &larr; Back to results
+        </button>
+      </div>
+      <article id="course-detail-card" class="course-card"></article>
+    </section>
+
+    <!-- Search Results List -->
+    <section id="results-section" class="results-section" hidden aria-live="polite">
+      <div class="results-header">
+        <p id="results-count" class="results-count"></p>
+      </div>
+      <div id="results-list" class="results-list" role="list"></div>
+      <div id="results-empty" class="results-empty" hidden>
+        <p>No Yale College courses match your current search and filters.</p>
+        <button type="button" id="empty-clear-btn" class="btn-secondary">Reset search &amp; filters</button>
+      </div>
+      <div id="load-more-wrap" class="load-more-wrap" hidden>
+        <button type="button" id="load-more-btn" class="btn-primary">Show more courses</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>
+        Standalone demo for Y/CS Catalyst Sprint 4 — not an official CourseTable feature.
+        Powered by a frozen public CourseTable catalog snapshot (Fall 2009 – Spring 2027; Spring 2027 is preliminary).
+      </p>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
