@@ -79,6 +79,7 @@
     loadMoreWrap: document.getElementById("load-more-wrap"),
     loadMoreBtn: document.getElementById("load-more-btn"),
     themeToggle: document.getElementById("theme-toggle"),
+    themeToggleText: document.getElementById("theme-toggle-text"),
   };
 
   // ---------- Theme ----------
@@ -101,6 +102,10 @@
     if (els.themeToggle) {
       const other = next === "dark" ? "light" : "dark";
       els.themeToggle.setAttribute("aria-label", `Switch to ${other} mode`);
+    }
+    if (els.themeToggleText) {
+      els.themeToggleText.textContent =
+        next === "dark" ? "Light mode" : "Dark mode";
     }
   }
 

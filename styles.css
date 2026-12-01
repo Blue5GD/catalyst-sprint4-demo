@@ -65,6 +65,7 @@
   --radius-lg: 14px;
   --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
   --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+  color-scheme: light;
 }
 
 html[data-theme="dark"] {
@@ -212,57 +213,34 @@ code {
 }
 
 .theme-toggle {
+  -webkit-appearance: none;
   appearance: none;
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  padding: 0.32rem 0.7rem;
+  justify-content: center;
+  min-height: 2rem;
+  padding: 0.35rem 0.85rem;
   font-family: inherit;
   font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.01em;
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  line-height: 1.2;
+  color: #ffffff !important;
+  background-color: rgba(255, 255, 255, 0.16) !important;
+  border: 1px solid rgba(255, 255, 255, 0.4) !important;
   border-radius: 999px;
   cursor: pointer;
   transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .theme-toggle:hover {
-  background: rgba(255, 255, 255, 0.2);
-  border-color: rgba(255, 255, 255, 0.42);
+  background-color: rgba(255, 255, 255, 0.24) !important;
+  border-color: rgba(255, 255, 255, 0.55) !important;
 }
 
 .theme-toggle:focus-visible {
   outline: 2px solid #ffffff;
   outline-offset: 2px;
-}
-
-.theme-toggle-icon {
-  width: 0.95rem;
-  height: 0.95rem;
-  flex-shrink: 0;
-}
-
-.theme-toggle-icon--moon {
-  display: none;
-}
-
-.theme-toggle-label::before {
-  content: "Dark";
-}
-
-html[data-theme="dark"] .theme-toggle-icon--sun {
-  display: none;
-}
-
-html[data-theme="dark"] .theme-toggle-icon--moon {
-  display: block;
-}
-
-html[data-theme="dark"] .theme-toggle-label::before {
-  content: "Light";
 }
 
 .site-title {
@@ -455,10 +433,16 @@ html[data-theme="dark"] .theme-toggle-label::before {
   padding: 0 0.65rem;
   font-size: 0.88rem;
   color: var(--text-primary);
-  background: var(--bg-input);
+  background-color: var(--bg-input);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
   cursor: pointer;
+  color-scheme: inherit;
+}
+
+.filter-select option {
+  background-color: var(--bg-card);
+  color: var(--text-primary);
 }
 
 .filter-select:focus {

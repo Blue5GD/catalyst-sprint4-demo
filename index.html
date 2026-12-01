@@ -8,22 +8,26 @@
     name="description"
     content="Explore historical Yale College course offering patterns, frequency, and availability risk across 53 seasons (Fall 2009 – Spring 2027)."
   />
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./styles.css?v=dark2" />
   <script>
     // Apply saved / system theme before paint to avoid a light-mode flash.
     (function () {
+      var theme = "light";
       try {
         var saved = localStorage.getItem("theme");
-        var theme =
-          saved === "light" || saved === "dark"
-            ? saved
-            : window.matchMedia("(prefers-color-scheme: dark)").matches
-              ? "dark"
-              : "light";
-        document.documentElement.setAttribute("data-theme", theme);
+        if (saved === "light" || saved === "dark") {
+          theme = saved;
+        } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          theme = "dark";
+        }
       } catch (e) {
-        document.documentElement.setAttribute("data-theme", "light");
+        try {
+          if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+            theme = "dark";
+          }
+        } catch (e2) {}
       }
+      document.documentElement.setAttribute("data-theme", theme);
     })();
   </script>
 </head>
@@ -40,25 +44,7 @@
             class="theme-toggle"
             aria-label="Switch to dark mode"
           >
-            <svg class="theme-toggle-icon theme-toggle-icon--sun" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-              <circle cx="10" cy="10" r="3.25" stroke="currentColor" stroke-width="1.7" />
-              <path
-                d="M10 2.5v1.5M10 16v1.5M2.5 10H4M16 10h1.5M4.7 4.7l1.1 1.1M14.2 14.2l1.1 1.1M4.7 15.3l1.1-1.1M14.2 5.8l1.1-1.1"
-                stroke="currentColor"
-                stroke-width="1.7"
-                stroke-linecap="round"
-              />
-            </svg>
-            <svg class="theme-toggle-icon theme-toggle-icon--moon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-              <path
-                d="M15.5 11.2A6.2 6.2 0 0 1 8.8 4.5 6.5 6.5 0 1 0 15.5 11.2Z"
-                stroke="currentColor"
-                stroke-width="1.7"
-                stroke-linejoin="round"
-              />
-            </svg>
-            <span class="theme-toggle-label"></span>
-            <span class="visually-hidden"> mode</span>
+            <span id="theme-toggle-text">Dark mode</span>
           </button>
         </div>
       </div>
