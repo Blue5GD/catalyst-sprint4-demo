@@ -8,26 +8,57 @@
     name="description"
     content="Explore historical Yale College course offering patterns, frequency, and availability risk across 53 seasons (Fall 2009 – Spring 2027)."
   />
-  <link rel="stylesheet" href="./styles.css?v=dark2" />
+  <link rel="stylesheet" href="./styles.css?v=dark3" />
   <script>
-    // Apply saved / system theme before paint to avoid a light-mode flash.
-    (function () {
-      var theme = "light";
-      try {
-        var saved = localStorage.getItem("theme");
-        if (saved === "light" || saved === "dark") {
-          theme = saved;
-        } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
-          theme = "dark";
-        }
-      } catch (e) {
+    // Theme helpers live here so the toggle works even if app.js is cached/blocked.
+    window.__courseTheme = (function () {
+      function readTheme() {
+        try {
+          var saved = localStorage.getItem("theme");
+          if (saved === "light" || saved === "dark") return saved;
+        } catch (e) {}
         try {
           if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
-            theme = "dark";
+            return "dark";
           }
         } catch (e2) {}
+        return "light";
       }
-      document.documentElement.setAttribute("data-theme", theme);
+
+      function apply(theme) {
+        var next = theme === "dark" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", next);
+        var btn = document.getElementById("theme-toggle");
+        var label = document.getElementById("theme-toggle-text");
+        if (btn) {
+          btn.setAttribute(
+            "aria-label",
+            next === "dark" ? "Switch to light mode" : "Switch to dark mode"
+          );
+        }
+        if (label) {
+          label.textContent = next === "dark" ? "Light mode" : "Dark mode";
+        }
+        return next;
+      }
+
+      function toggle() {
+        var current =
+          document.documentElement.getAttribute("data-theme") === "dark"
+            ? "dark"
+            : "light";
+        var next = current === "dark" ? "light" : "dark";
+        apply(next);
+        try {
+          localStorage.setItem("theme", next);
+        } catch (e) {}
+        return next;
+      }
+
+      // Apply before paint.
+      apply(readTheme());
+
+      return { readTheme: readTheme, apply: apply, toggle: toggle };
     })();
   </script>
 </head>
@@ -42,9 +73,10 @@
             type="button"
             id="theme-toggle"
             class="theme-toggle"
-            aria-label="Switch to dark mode"
+            aria-label="Switch to light mode"
+            onclick="window.__courseTheme && window.__courseTheme.toggle()"
           >
-            <span id="theme-toggle-text">Dark mode</span>
+            <span id="theme-toggle-text">Light mode</span>
           </button>
         </div>
       </div>
@@ -241,6 +273,12 @@
     </div>
   </footer>
 
-  <script src="./app.js" defer></script>
+  <script>
+    // Sync the visible label after the button exists in the DOM.
+    if (window.__courseTheme) {
+      window.__courseTheme.apply(window.__courseTheme.readTheme());
+    }
+  </script>
+  <script src="./app.js?v=dark3" defer></script>
 </body>
 </html>

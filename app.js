@@ -78,50 +78,7 @@
     emptyClearBtn: document.getElementById("empty-clear-btn"),
     loadMoreWrap: document.getElementById("load-more-wrap"),
     loadMoreBtn: document.getElementById("load-more-btn"),
-    themeToggle: document.getElementById("theme-toggle"),
-    themeToggleText: document.getElementById("theme-toggle-text"),
   };
-
-  // ---------- Theme ----------
-
-  function getPreferredTheme() {
-    try {
-      const saved = localStorage.getItem("theme");
-      if (saved === "light" || saved === "dark") return saved;
-    } catch {
-      // Ignore storage errors (private mode, etc.)
-    }
-    return window.matchMedia("(prefers-color-scheme: dark)").matches
-      ? "dark"
-      : "light";
-  }
-
-  function applyTheme(theme) {
-    const next = theme === "dark" ? "dark" : "light";
-    document.documentElement.setAttribute("data-theme", next);
-    if (els.themeToggle) {
-      const other = next === "dark" ? "light" : "dark";
-      els.themeToggle.setAttribute("aria-label", `Switch to ${other} mode`);
-    }
-    if (els.themeToggleText) {
-      els.themeToggleText.textContent =
-        next === "dark" ? "Light mode" : "Dark mode";
-    }
-  }
-
-  function toggleTheme() {
-    const current =
-      document.documentElement.getAttribute("data-theme") === "dark"
-        ? "dark"
-        : "light";
-    const next = current === "dark" ? "light" : "dark";
-    applyTheme(next);
-    try {
-      localStorage.setItem("theme", next);
-    } catch {
-      // Ignore storage errors
-    }
-  }
 
   // ---------- Helpers ----------
 
@@ -962,10 +919,6 @@
     els.backtestContent.hidden = expanded;
   });
 
-  if (els.themeToggle) {
-    els.themeToggle.addEventListener("click", toggleTheme);
-  }
-
   window.addEventListener("popstate", () => {
     const hashId = parseHashCourseId();
     if (hashId != null && state.courseById.has(hashId)) {
@@ -978,8 +931,6 @@
   // ---------- Bootstrap ----------
 
   async function init() {
-    applyTheme(getPreferredTheme());
-
     try {
       const [coursesRes, backtestRes] = await Promise.all([
         fetch("./data/courses.json"),
