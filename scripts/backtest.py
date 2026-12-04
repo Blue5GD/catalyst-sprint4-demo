@@ -1,5 +1,5 @@
 """
-Historical backtesting engine for the Y/CS Catalyst Sprint 4 Demo.
+Historical backtesting engine for Future-Sight-Demo.
 
 Evaluates the course-pattern classifier with zero future leakage:
   1. Rolling historical backtest across past Spring cutoffs (201901..202401),
@@ -16,7 +16,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-# Allow running both as `python3 catalyst-sprint4-demo/scripts/backtest.py`
+# Allow running both as `python3 Future-Sight-Demo/scripts/backtest.py`
 # and via `from backtest import run_backtest` when `scripts/` is on sys.path.
 SCRIPTS_DIR = Path(__file__).resolve().parent
 if str(SCRIPTS_DIR) not in sys.path:

@@ -979,7 +979,7 @@
         <span>Unable to load the course catalog snapshot. Please ensure <code>./data/courses.json</code> is available and served over HTTP.</span>
       `;
       // eslint-disable-next-line no-console
-      console.error("Failed to initialize Catalyst Sprint 4 demo:", err);
+      console.error("Failed to initialize Future-Sight-Demo:", err);
     }
   }
 

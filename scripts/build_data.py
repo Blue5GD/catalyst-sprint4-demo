@@ -1,8 +1,8 @@
 """
-Build script for the Y/CS Catalyst Sprint 4 Demo.
+Build script for Future-Sight-Demo.
 
 Loads all 53 Yale CourseTable catalog snapshots, classifies every Yale College
-course, and writes `catalyst-sprint4-demo/data/courses.json`.
+course, and writes `Future-Sight-Demo/data/courses.json`.
 
 Optional hooks (`--skip-embeddings`, `--skip-backtest`) are wired in so the
 embeddings and backtest modules can plug in cleanly.
@@ -167,7 +167,7 @@ def print_summary(payload: dict[str, Any], output_path: Path) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Build courses.json for the Y/CS Catalyst Sprint 4 Demo."
+        description="Build courses.json for Future-Sight-Demo."
     )
     parser.add_argument(
         "--skip-embeddings",

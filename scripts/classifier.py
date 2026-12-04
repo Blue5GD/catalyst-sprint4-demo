@@ -1,5 +1,5 @@
 """
-Pure, reusable course-pattern classifier for the Y/CS Catalyst Sprint 4 Demo.
+Pure, reusable course-pattern classifier for Future-Sight-Demo.
 
 Classifies each course along four dimensions:
   - Set A: Term pattern (`term`)

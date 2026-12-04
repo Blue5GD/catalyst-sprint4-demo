@@ -1,6 +1,6 @@
 # Yale Course Offering Patterns & Risk
 
-Standalone **Y/CS Catalyst Sprint 4** demo. It helps Yale students see how reliably a Yale College course has been offered over time, what risk tier it falls into, and which courses look similar by description.
+Standalone **Future-Sight-Demo**. It helps Yale students see how reliably a Yale College course has been offered over time, what risk tier it falls into, and which courses look similar by description.
 
 This is **not** an official CourseTable feature. It uses a frozen public CourseTable catalog snapshot (Fall 2009 – Spring 2027; Spring 2027 is preliminary).
 

@@ -1,5 +1,5 @@
 """
-Data loader for the Y/CS Catalyst Sprint 4 Demo.
+Data loader for Future-Sight-Demo.
 
 Reads Yale CourseTable public catalog snapshots (read-only) from
 `coursetable/api/static/` and groups sections across all 53 seasons

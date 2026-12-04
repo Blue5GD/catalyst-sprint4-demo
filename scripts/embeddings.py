@@ -1,5 +1,5 @@
 """
-Description-embedding similar-course recommender for the Y/CS Catalyst Sprint 4 Demo.
+Description-embedding similar-course recommender for Future-Sight-Demo.
 
 Encodes each Yale College course's `"{title}. {description}"` using
 `sentence-transformers` (`all-MiniLM-L6-v2`), L2-normalizes embeddings, and
